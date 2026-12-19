@@ -1,5 +1,9 @@
 import pandas as pd
+import joblib
 from machine_learning import train_model, test_model
+
+dt_model = joblib.load("decision_tree.pkl")
+rf_model = joblib.load("random_forest.pkl")
 
 X_train, y_train = train_model("../processed/processed.csv")
 
@@ -13,7 +17,7 @@ y_test = test_data["Label"]
 
 dt_pred = test_model(
     X_test,
-    "decision_tree.pkl"
+    dt_model
 )
 
 print("\nDecision Tree:")
@@ -21,7 +25,7 @@ print(dt_pred.head())
 
 rf_pred = test_model(
     X_test,
-    "random_forest.pkl"
+    rf_model
 )
 
 print("\nRandom Forest:")

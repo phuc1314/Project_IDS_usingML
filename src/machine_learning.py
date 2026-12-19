@@ -61,10 +61,10 @@ def train_model(file, test_size=0.2, features=None):
 
     return X_train, y_train
 
-def test_model(X, model_path):
+def test_model(X, saved_model):
 
     # Doc model
-    saved_model = joblib.load(model_path)
+    # saved_model = joblib.load(model_path)
 
     model = saved_model["model"]
     features = saved_model["features"]
